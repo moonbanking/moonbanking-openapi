@@ -3121,13 +3121,13 @@
             "in": "query",
             "required": true,
             "schema": {
-              "description": "Natural language search query.",
+              "description": "A detailed, specific natural language sentence describing what the user is looking for. Combine all relevant context: location, institution type, user occupation or eligibility, services needed, and any preferences. Write a full descriptive sentence, NOT a keyword list.",
               "example": "banks with strong digital banking and mobile apps",
               "type": "string",
               "minLength": 1,
               "maxLength": 1000
             },
-            "description": "Natural language search query."
+            "description": "A detailed, specific natural language sentence describing what the user is looking for. Combine all relevant context: location, institution type, user occupation or eligibility, services needed, and any preferences. Write a full descriptive sentence, NOT a keyword list."
           },
           {
             "name": "limit",
