@@ -787,6 +787,215 @@
                               }
                             },
                             "required": ["id", "name", "code", "emoji"]
+                          },
+                          "stocks": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "description": "The stock's auto-generated unique identifier.",
+                                  "example": "5bKqNzTx8mLrW3v",
+                                  "type": "string"
+                                },
+                                "symbol": {
+                                  "description": "The symbol of the stock.",
+                                  "example": "BAC",
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "isPrimary": {
+                                  "description": "Whether the stock is the primary stock of the bank.",
+                                  "example": false,
+                                  "type": "boolean"
+                                },
+                                "marketId": {
+                                  "description": "The ID of the market this stock belongs to.",
+                                  "example": "5bKqNzTx8mLrW3v",
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "bankId": {
+                                  "description": "The ID of the bank this stock belongs to.",
+                                  "example": "6jkxE4N8gHXgDPK",
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "createdAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "description": "The date and time the stock was created in Moon Banking.",
+                                  "example": "2024-01-15T10:30:00.000Z"
+                                },
+                                "updatedAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "description": "The date and time the stock was last updated in Moon Banking.",
+                                  "example": "2024-01-15T10:30:00.000Z"
+                                },
+                                "market": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "The stock exchange's auto-generated unique identifier.",
+                                      "example": "5bKqNzTx8mLrW3v",
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "description": "The name of the stock exchange.",
+                                      "example": "New York Stock Exchange",
+                                      "type": "string"
+                                    },
+                                    "code": {
+                                      "description": "The code of the stock exchange.",
+                                      "example": "NYSE",
+                                      "type": "string"
+                                    },
+                                    "tvCode": {
+                                      "description": "The TradingView code of the stock exchange. The value is null if the market is not supported by TradingView embeddable widgets.",
+                                      "example": "NYSE",
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "isTvEmbeddable": {
+                                      "description": "Whether the market is supported by TradingView embeddable widgets.",
+                                      "example": true,
+                                      "type": "boolean"
+                                    },
+                                    "type": {
+                                      "description": "The type of market.",
+                                      "example": "stock",
+                                      "type": "string",
+                                      "enum": ["STOCK"]
+                                    },
+                                    "countryId": {
+                                      "description": "The ID of the country this stock exchange belongs to.",
+                                      "example": "5bKqNzTx8mLrW3v",
+                                      "type": "string"
+                                    },
+                                    "createdAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "description": "The date and time the stock exchange was created in Moon Banking.",
+                                      "example": "2024-01-15T10:30:00.000Z"
+                                    },
+                                    "updatedAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "description": "The date and time the stock exchange was last updated in Moon Banking.",
+                                      "example": "2024-01-15T10:30:00.000Z"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "code",
+                                    "isTvEmbeddable",
+                                    "type",
+                                    "countryId",
+                                    "createdAt",
+                                    "updatedAt"
+                                  ],
+                                  "description": "The market model contains identifying information for a market, including its name, code, type, and the country it belongs to."
+                                },
+                                "bank": {
+                                  "description": "The bank this stock listing belongs to.",
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "The bank's auto-generated unique identifier.",
+                                      "example": "6jkxE4N8gHXgDPK",
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "description": "The bank's official name or display name.",
+                                      "example": "Fidelity",
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 256
+                                    },
+                                    "url": {
+                                      "description": "The bank's official website URL.",
+                                      "example": "https://www.fidelity.com",
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "format": "uri"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "rank": {
+                                      "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                      "example": 1,
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "countryRank": {
+                                      "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                      "example": 1,
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "countryId": {
+                                      "description": "The ID of the country where this bank is located.",
+                                      "example": "454hfjsjuusbf",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": ["id", "name", "countryId"]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "isPrimary",
+                                "createdAt",
+                                "updatedAt"
+                              ],
+                              "description": "The stock model contains identifying information for a stock listing, including its ticker symbol, primary-listing flag, market, and the bank it belongs to."
+                            }
                           }
                         },
                         "required": [
@@ -1145,9 +1354,9 @@
             "required": false,
             "schema": {
               "type": "string",
-              "example": "scores,country,meta"
+              "example": "scores,country,meta,stocks"
             },
-            "description": "An optional  comma-separated list of fields to include in the response. Possible values: `scores`, `country`, `meta`"
+            "description": "An optional  comma-separated list of fields to include in the response. Possible values: `scores`, `country`, `meta`, `stocks`"
           },
           {
             "name": "countryId",
@@ -1884,6 +2093,215 @@
                               }
                             },
                             "required": ["id", "name", "code", "emoji"]
+                          },
+                          "stocks": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "description": "The stock's auto-generated unique identifier.",
+                                  "example": "5bKqNzTx8mLrW3v",
+                                  "type": "string"
+                                },
+                                "symbol": {
+                                  "description": "The symbol of the stock.",
+                                  "example": "BAC",
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "isPrimary": {
+                                  "description": "Whether the stock is the primary stock of the bank.",
+                                  "example": false,
+                                  "type": "boolean"
+                                },
+                                "marketId": {
+                                  "description": "The ID of the market this stock belongs to.",
+                                  "example": "5bKqNzTx8mLrW3v",
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "bankId": {
+                                  "description": "The ID of the bank this stock belongs to.",
+                                  "example": "6jkxE4N8gHXgDPK",
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "createdAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "description": "The date and time the stock was created in Moon Banking.",
+                                  "example": "2024-01-15T10:30:00.000Z"
+                                },
+                                "updatedAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "description": "The date and time the stock was last updated in Moon Banking.",
+                                  "example": "2024-01-15T10:30:00.000Z"
+                                },
+                                "market": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "The stock exchange's auto-generated unique identifier.",
+                                      "example": "5bKqNzTx8mLrW3v",
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "description": "The name of the stock exchange.",
+                                      "example": "New York Stock Exchange",
+                                      "type": "string"
+                                    },
+                                    "code": {
+                                      "description": "The code of the stock exchange.",
+                                      "example": "NYSE",
+                                      "type": "string"
+                                    },
+                                    "tvCode": {
+                                      "description": "The TradingView code of the stock exchange. The value is null if the market is not supported by TradingView embeddable widgets.",
+                                      "example": "NYSE",
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "isTvEmbeddable": {
+                                      "description": "Whether the market is supported by TradingView embeddable widgets.",
+                                      "example": true,
+                                      "type": "boolean"
+                                    },
+                                    "type": {
+                                      "description": "The type of market.",
+                                      "example": "stock",
+                                      "type": "string",
+                                      "enum": ["STOCK"]
+                                    },
+                                    "countryId": {
+                                      "description": "The ID of the country this stock exchange belongs to.",
+                                      "example": "5bKqNzTx8mLrW3v",
+                                      "type": "string"
+                                    },
+                                    "createdAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "description": "The date and time the stock exchange was created in Moon Banking.",
+                                      "example": "2024-01-15T10:30:00.000Z"
+                                    },
+                                    "updatedAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "description": "The date and time the stock exchange was last updated in Moon Banking.",
+                                      "example": "2024-01-15T10:30:00.000Z"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "code",
+                                    "isTvEmbeddable",
+                                    "type",
+                                    "countryId",
+                                    "createdAt",
+                                    "updatedAt"
+                                  ],
+                                  "description": "The market model contains identifying information for a market, including its name, code, type, and the country it belongs to."
+                                },
+                                "bank": {
+                                  "description": "The bank this stock listing belongs to.",
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "The bank's auto-generated unique identifier.",
+                                      "example": "6jkxE4N8gHXgDPK",
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "description": "The bank's official name or display name.",
+                                      "example": "Fidelity",
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 256
+                                    },
+                                    "url": {
+                                      "description": "The bank's official website URL.",
+                                      "example": "https://www.fidelity.com",
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "format": "uri"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "rank": {
+                                      "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                      "example": 1,
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "countryRank": {
+                                      "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                      "example": 1,
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "countryId": {
+                                      "description": "The ID of the country where this bank is located.",
+                                      "example": "454hfjsjuusbf",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": ["id", "name", "countryId"]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "isPrimary",
+                                "createdAt",
+                                "updatedAt"
+                              ],
+                              "description": "The stock model contains identifying information for a stock listing, including its ticker symbol, primary-listing flag, market, and the bank it belongs to."
+                            }
                           }
                         },
                         "required": [
@@ -2181,9 +2599,9 @@
             "required": false,
             "schema": {
               "type": "string",
-              "example": "scores,country"
+              "example": "scores,country,stocks"
             },
-            "description": "An optional  comma-separated list of fields to include in the response. Possible values: `scores`, `country`"
+            "description": "An optional  comma-separated list of fields to include in the response. Possible values: `scores`, `country`, `stocks`"
           }
         ],
         "responses": {
@@ -2898,6 +3316,215 @@
                             }
                           },
                           "required": ["id", "name", "code", "emoji"]
+                        },
+                        "stocks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "description": "The stock's auto-generated unique identifier.",
+                                "example": "5bKqNzTx8mLrW3v",
+                                "type": "string"
+                              },
+                              "symbol": {
+                                "description": "The symbol of the stock.",
+                                "example": "BAC",
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "isPrimary": {
+                                "description": "Whether the stock is the primary stock of the bank.",
+                                "example": false,
+                                "type": "boolean"
+                              },
+                              "marketId": {
+                                "description": "The ID of the market this stock belongs to.",
+                                "example": "5bKqNzTx8mLrW3v",
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "bankId": {
+                                "description": "The ID of the bank this stock belongs to.",
+                                "example": "6jkxE4N8gHXgDPK",
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "The date and time the stock was created in Moon Banking.",
+                                "example": "2024-01-15T10:30:00.000Z"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "The date and time the stock was last updated in Moon Banking.",
+                                "example": "2024-01-15T10:30:00.000Z"
+                              },
+                              "market": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "description": "The stock exchange's auto-generated unique identifier.",
+                                    "example": "5bKqNzTx8mLrW3v",
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "description": "The name of the stock exchange.",
+                                    "example": "New York Stock Exchange",
+                                    "type": "string"
+                                  },
+                                  "code": {
+                                    "description": "The code of the stock exchange.",
+                                    "example": "NYSE",
+                                    "type": "string"
+                                  },
+                                  "tvCode": {
+                                    "description": "The TradingView code of the stock exchange. The value is null if the market is not supported by TradingView embeddable widgets.",
+                                    "example": "NYSE",
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "isTvEmbeddable": {
+                                    "description": "Whether the market is supported by TradingView embeddable widgets.",
+                                    "example": true,
+                                    "type": "boolean"
+                                  },
+                                  "type": {
+                                    "description": "The type of market.",
+                                    "example": "stock",
+                                    "type": "string",
+                                    "enum": ["STOCK"]
+                                  },
+                                  "countryId": {
+                                    "description": "The ID of the country this stock exchange belongs to.",
+                                    "example": "5bKqNzTx8mLrW3v",
+                                    "type": "string"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "description": "The date and time the stock exchange was created in Moon Banking.",
+                                    "example": "2024-01-15T10:30:00.000Z"
+                                  },
+                                  "updatedAt": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "description": "The date and time the stock exchange was last updated in Moon Banking.",
+                                    "example": "2024-01-15T10:30:00.000Z"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "code",
+                                  "isTvEmbeddable",
+                                  "type",
+                                  "countryId",
+                                  "createdAt",
+                                  "updatedAt"
+                                ],
+                                "description": "The market model contains identifying information for a market, including its name, code, type, and the country it belongs to."
+                              },
+                              "bank": {
+                                "description": "The bank this stock listing belongs to.",
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "description": "The bank's auto-generated unique identifier.",
+                                    "example": "6jkxE4N8gHXgDPK",
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "description": "The bank's official name or display name.",
+                                    "example": "Fidelity",
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 256
+                                  },
+                                  "url": {
+                                    "description": "The bank's official website URL.",
+                                    "example": "https://www.fidelity.com",
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "format": "uri"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "rank": {
+                                    "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                    "example": 1,
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "countryRank": {
+                                    "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                    "example": 1,
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "countryId": {
+                                    "description": "The ID of the country where this bank is located.",
+                                    "example": "454hfjsjuusbf",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": ["id", "name", "countryId"]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "isPrimary",
+                              "createdAt",
+                              "updatedAt"
+                            ],
+                            "description": "The stock model contains identifying information for a stock listing, including its ticker symbol, primary-listing flag, market, and the bank it belongs to."
+                          }
                         }
                       },
                       "required": [
@@ -7630,10 +8257,1810 @@
         }
       }
     },
+    "/markets": {
+      "get": {
+        "operationId": "market-get",
+        "description": "This endpoint allows you to retrieve a paginated list of markets (e.g. stock exchanges). You can search by name or code, filter by exact code, country, or market type, and sort the results.",
+        "tags": ["markets"],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "example": 20,
+              "default": 10
+            },
+            "description": "Number of items to return."
+          },
+          {
+            "name": "starting_after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "8HsY5nBc7jAqM4u"
+            },
+            "description": "Cursor for forward pagination. Use the id of the last item from the previous page to get the next page."
+          },
+          {
+            "name": "ending_before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "6jkxE4N8gHXgDPK"
+            },
+            "description": "Cursor for backward pagination. Use the id of the first item from the current page to get the previous page."
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "New York"
+            },
+            "description": "Search markets by name or code."
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "NYSE"
+            },
+            "description": "Filter by exact market code (case sensitive)."
+          },
+          {
+            "name": "countryCode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "US"
+            },
+            "description": "Filter by 2-letter ISO country code."
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["STOCK"],
+              "example": "STOCK"
+            },
+            "description": "Filter by market type."
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["name", "code", "createdAt"],
+              "example": "name",
+              "default": "name"
+            },
+            "description": "Field to sort by."
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["asc", "desc"],
+              "example": "asc",
+              "default": "asc"
+            },
+            "description": "Sort order. Either ascending or descending."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [true]
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "description": "The stock exchange's auto-generated unique identifier.",
+                            "example": "5bKqNzTx8mLrW3v",
+                            "type": "string"
+                          },
+                          "name": {
+                            "description": "The name of the stock exchange.",
+                            "example": "New York Stock Exchange",
+                            "type": "string"
+                          },
+                          "code": {
+                            "description": "The code of the stock exchange.",
+                            "example": "NYSE",
+                            "type": "string"
+                          },
+                          "tvCode": {
+                            "description": "The TradingView code of the stock exchange. The value is null if the market is not supported by TradingView embeddable widgets.",
+                            "example": "NYSE",
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "isTvEmbeddable": {
+                            "description": "Whether the market is supported by TradingView embeddable widgets.",
+                            "example": true,
+                            "type": "boolean"
+                          },
+                          "type": {
+                            "description": "The type of market.",
+                            "example": "stock",
+                            "type": "string",
+                            "enum": ["STOCK"]
+                          },
+                          "countryId": {
+                            "description": "The ID of the country this stock exchange belongs to.",
+                            "example": "5bKqNzTx8mLrW3v",
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "The date and time the stock exchange was created in Moon Banking.",
+                            "example": "2024-01-15T10:30:00.000Z"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "The date and time the stock exchange was last updated in Moon Banking.",
+                            "example": "2024-01-15T10:30:00.000Z"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "code",
+                          "isTvEmbeddable",
+                          "type",
+                          "countryId",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "description": "The market model contains identifying information for a market, including its name, code, type, and the country it belongs to."
+                      }
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "hasMore": {
+                          "description": "Whether there are more items available",
+                          "example": true,
+                          "type": "boolean"
+                        },
+                        "limit": {
+                          "description": "Number of items per page",
+                          "example": 20,
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "nextCursor": {
+                          "description": "Cursor for the next page. Use this as the starting_after parameter for the next request. Null if no more pages.",
+                          "example": "8HsY5nBc7jAqM4u",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "previousCursor": {
+                          "description": "Cursor for the previous page. Use this as the ending_before parameter for the previous request. Null if no previous pages.",
+                          "example": "6jkxE4N8gHXgDPK",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "meta": {
+                          "description": "If meta is included in the include parameter, the meta object will be included in the response.",
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "description": "Total count of all items that match the query parameters",
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": ["total"]
+                        }
+                      },
+                      "required": ["hasMore", "limit", "nextCursor"]
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "default": "2025-07-11",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "pagination",
+                    "timestamp",
+                    "version"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          }
+        },
+        "x-meta": {
+          "isPublic": true,
+          "jsSdk": {
+            "command": "const markets = await client.markets.list({ ...params });"
+          }
+        }
+      }
+    },
+    "/markets/{id}": {
+      "get": {
+        "operationId": "market-getById",
+        "description": "This endpoint allows you to retrieve a specific market (e.g. stock exchange) by providing the market id.",
+        "tags": ["markets"],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "The stock exchange's auto-generated unique identifier.",
+              "example": "5bKqNzTx8mLrW3v",
+              "type": "string"
+            },
+            "description": "The stock exchange's auto-generated unique identifier."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [true]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "description": "The stock exchange's auto-generated unique identifier.",
+                          "example": "5bKqNzTx8mLrW3v",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "The name of the stock exchange.",
+                          "example": "New York Stock Exchange",
+                          "type": "string"
+                        },
+                        "code": {
+                          "description": "The code of the stock exchange.",
+                          "example": "NYSE",
+                          "type": "string"
+                        },
+                        "tvCode": {
+                          "description": "The TradingView code of the stock exchange. The value is null if the market is not supported by TradingView embeddable widgets.",
+                          "example": "NYSE",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "isTvEmbeddable": {
+                          "description": "Whether the market is supported by TradingView embeddable widgets.",
+                          "example": true,
+                          "type": "boolean"
+                        },
+                        "type": {
+                          "description": "The type of market.",
+                          "example": "stock",
+                          "type": "string",
+                          "enum": ["STOCK"]
+                        },
+                        "countryId": {
+                          "description": "The ID of the country this stock exchange belongs to.",
+                          "example": "5bKqNzTx8mLrW3v",
+                          "type": "string"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "The date and time the stock exchange was created in Moon Banking.",
+                          "example": "2024-01-15T10:30:00.000Z"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "The date and time the stock exchange was last updated in Moon Banking.",
+                          "example": "2024-01-15T10:30:00.000Z"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "code",
+                        "isTvEmbeddable",
+                        "type",
+                        "countryId",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "description": "The market model contains identifying information for a market, including its name, code, type, and the country it belongs to."
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "default": "2025-07-11",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["success", "data", "timestamp", "version"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          }
+        },
+        "x-meta": {
+          "isPublic": true,
+          "jsSdk": {
+            "command": "const market = await client.markets.get('5bKqNzTx8mLrW3v');"
+          }
+        }
+      }
+    },
+    "/stocks": {
+      "get": {
+        "operationId": "stock-get",
+        "description": "This endpoint allows you to retrieve a paginated list of stock listings. You can search by ticker symbol, filter by exact symbol, market, bank, or primary-listing status, and sort the results.",
+        "tags": ["stocks"],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "example": 20,
+              "default": 10
+            },
+            "description": "Number of items to return."
+          },
+          {
+            "name": "starting_after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "8HsY5nBc7jAqM4u"
+            },
+            "description": "Cursor for forward pagination. Use the id of the last item from the previous page to get the next page."
+          },
+          {
+            "name": "ending_before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "6jkxE4N8gHXgDPK"
+            },
+            "description": "Cursor for backward pagination. Use the id of the first item from the current page to get the previous page."
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "JPM"
+            },
+            "description": "Search stocks by ticker symbol."
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "JPM"
+            },
+            "description": "Filter by exact ticker symbol (case sensitive)."
+          },
+          {
+            "name": "marketId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "5bKqNzTx8mLrW3v"
+            },
+            "description": "Filter by the id of the market this stock trades on."
+          },
+          {
+            "name": "bankId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "6jkxE4N8gHXgDPK"
+            },
+            "description": "Filter by the id of the bank this stock belongs to."
+          },
+          {
+            "name": "isPrimary",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "example": true
+            },
+            "description": "Filter by whether the listing is the bank's primary stock."
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["symbol", "createdAt"],
+              "example": "symbol",
+              "default": "symbol"
+            },
+            "description": "Field to sort by."
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["asc", "desc"],
+              "example": "asc",
+              "default": "asc"
+            },
+            "description": "Sort order. Either ascending or descending."
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "market,bank"
+            },
+            "description": "An optional  comma-separated list of fields to include in the response. Possible values: `market`, `bank`"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [true]
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "description": "The stock's auto-generated unique identifier.",
+                            "example": "5bKqNzTx8mLrW3v",
+                            "type": "string"
+                          },
+                          "symbol": {
+                            "description": "The symbol of the stock.",
+                            "example": "BAC",
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "isPrimary": {
+                            "description": "Whether the stock is the primary stock of the bank.",
+                            "example": false,
+                            "type": "boolean"
+                          },
+                          "marketId": {
+                            "description": "The ID of the market this stock belongs to.",
+                            "example": "5bKqNzTx8mLrW3v",
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "bankId": {
+                            "description": "The ID of the bank this stock belongs to.",
+                            "example": "6jkxE4N8gHXgDPK",
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "The date and time the stock was created in Moon Banking.",
+                            "example": "2024-01-15T10:30:00.000Z"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "The date and time the stock was last updated in Moon Banking.",
+                            "example": "2024-01-15T10:30:00.000Z"
+                          },
+                          "market": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "description": "The stock exchange's auto-generated unique identifier.",
+                                "example": "5bKqNzTx8mLrW3v",
+                                "type": "string"
+                              },
+                              "name": {
+                                "description": "The name of the stock exchange.",
+                                "example": "New York Stock Exchange",
+                                "type": "string"
+                              },
+                              "code": {
+                                "description": "The code of the stock exchange.",
+                                "example": "NYSE",
+                                "type": "string"
+                              },
+                              "tvCode": {
+                                "description": "The TradingView code of the stock exchange. The value is null if the market is not supported by TradingView embeddable widgets.",
+                                "example": "NYSE",
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "isTvEmbeddable": {
+                                "description": "Whether the market is supported by TradingView embeddable widgets.",
+                                "example": true,
+                                "type": "boolean"
+                              },
+                              "type": {
+                                "description": "The type of market.",
+                                "example": "stock",
+                                "type": "string",
+                                "enum": ["STOCK"]
+                              },
+                              "countryId": {
+                                "description": "The ID of the country this stock exchange belongs to.",
+                                "example": "5bKqNzTx8mLrW3v",
+                                "type": "string"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "The date and time the stock exchange was created in Moon Banking.",
+                                "example": "2024-01-15T10:30:00.000Z"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "The date and time the stock exchange was last updated in Moon Banking.",
+                                "example": "2024-01-15T10:30:00.000Z"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "code",
+                              "isTvEmbeddable",
+                              "type",
+                              "countryId",
+                              "createdAt",
+                              "updatedAt"
+                            ],
+                            "description": "The market model contains identifying information for a market, including its name, code, type, and the country it belongs to."
+                          },
+                          "bank": {
+                            "description": "The bank this stock listing belongs to.",
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "description": "The bank's auto-generated unique identifier.",
+                                "example": "6jkxE4N8gHXgDPK",
+                                "type": "string"
+                              },
+                              "name": {
+                                "description": "The bank's official name or display name.",
+                                "example": "Fidelity",
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 256
+                              },
+                              "url": {
+                                "description": "The bank's official website URL.",
+                                "example": "https://www.fidelity.com",
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "uri"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "rank": {
+                                "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                "example": 1,
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "countryRank": {
+                                "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                "example": 1,
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "countryId": {
+                                "description": "The ID of the country where this bank is located.",
+                                "example": "454hfjsjuusbf",
+                                "type": "string"
+                              }
+                            },
+                            "required": ["id", "name", "countryId"]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "isPrimary",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "description": "The stock model contains identifying information for a stock listing, including its ticker symbol, primary-listing flag, market, and the bank it belongs to."
+                      }
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "hasMore": {
+                          "description": "Whether there are more items available",
+                          "example": true,
+                          "type": "boolean"
+                        },
+                        "limit": {
+                          "description": "Number of items per page",
+                          "example": 20,
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "nextCursor": {
+                          "description": "Cursor for the next page. Use this as the starting_after parameter for the next request. Null if no more pages.",
+                          "example": "8HsY5nBc7jAqM4u",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "previousCursor": {
+                          "description": "Cursor for the previous page. Use this as the ending_before parameter for the previous request. Null if no previous pages.",
+                          "example": "6jkxE4N8gHXgDPK",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "meta": {
+                          "description": "If meta is included in the include parameter, the meta object will be included in the response.",
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "description": "Total count of all items that match the query parameters",
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": ["total"]
+                        }
+                      },
+                      "required": ["hasMore", "limit", "nextCursor"]
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "default": "2025-07-11",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "pagination",
+                    "timestamp",
+                    "version"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          }
+        },
+        "x-meta": {
+          "isPublic": true,
+          "jsSdk": {
+            "command": "const stocks = await client.stocks.list({ ...params });"
+          }
+        }
+      }
+    },
+    "/stocks/{id}": {
+      "get": {
+        "operationId": "stock-getById",
+        "description": "This endpoint allows you to retrieve a specific stock listing by providing the stock id. You can optionally include the associated `market` and/or `bank` as nested objects.",
+        "tags": ["stocks"],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "The stock's auto-generated unique identifier.",
+              "example": "5bKqNzTx8mLrW3v",
+              "type": "string"
+            },
+            "description": "The stock's auto-generated unique identifier."
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "market,bank"
+            },
+            "description": "An optional  comma-separated list of fields to include in the response. Possible values: `market`, `bank`"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [true]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "description": "The stock's auto-generated unique identifier.",
+                          "example": "5bKqNzTx8mLrW3v",
+                          "type": "string"
+                        },
+                        "symbol": {
+                          "description": "The symbol of the stock.",
+                          "example": "BAC",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "isPrimary": {
+                          "description": "Whether the stock is the primary stock of the bank.",
+                          "example": false,
+                          "type": "boolean"
+                        },
+                        "marketId": {
+                          "description": "The ID of the market this stock belongs to.",
+                          "example": "5bKqNzTx8mLrW3v",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "bankId": {
+                          "description": "The ID of the bank this stock belongs to.",
+                          "example": "6jkxE4N8gHXgDPK",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "The date and time the stock was created in Moon Banking.",
+                          "example": "2024-01-15T10:30:00.000Z"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "The date and time the stock was last updated in Moon Banking.",
+                          "example": "2024-01-15T10:30:00.000Z"
+                        },
+                        "market": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "description": "The stock exchange's auto-generated unique identifier.",
+                              "example": "5bKqNzTx8mLrW3v",
+                              "type": "string"
+                            },
+                            "name": {
+                              "description": "The name of the stock exchange.",
+                              "example": "New York Stock Exchange",
+                              "type": "string"
+                            },
+                            "code": {
+                              "description": "The code of the stock exchange.",
+                              "example": "NYSE",
+                              "type": "string"
+                            },
+                            "tvCode": {
+                              "description": "The TradingView code of the stock exchange. The value is null if the market is not supported by TradingView embeddable widgets.",
+                              "example": "NYSE",
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "isTvEmbeddable": {
+                              "description": "Whether the market is supported by TradingView embeddable widgets.",
+                              "example": true,
+                              "type": "boolean"
+                            },
+                            "type": {
+                              "description": "The type of market.",
+                              "example": "stock",
+                              "type": "string",
+                              "enum": ["STOCK"]
+                            },
+                            "countryId": {
+                              "description": "The ID of the country this stock exchange belongs to.",
+                              "example": "5bKqNzTx8mLrW3v",
+                              "type": "string"
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "description": "The date and time the stock exchange was created in Moon Banking.",
+                              "example": "2024-01-15T10:30:00.000Z"
+                            },
+                            "updatedAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "description": "The date and time the stock exchange was last updated in Moon Banking.",
+                              "example": "2024-01-15T10:30:00.000Z"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "code",
+                            "isTvEmbeddable",
+                            "type",
+                            "countryId",
+                            "createdAt",
+                            "updatedAt"
+                          ],
+                          "description": "The market model contains identifying information for a market, including its name, code, type, and the country it belongs to."
+                        },
+                        "bank": {
+                          "description": "The bank this stock listing belongs to.",
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "description": "The bank's auto-generated unique identifier.",
+                              "example": "6jkxE4N8gHXgDPK",
+                              "type": "string"
+                            },
+                            "name": {
+                              "description": "The bank's official name or display name.",
+                              "example": "Fidelity",
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 256
+                            },
+                            "url": {
+                              "description": "The bank's official website URL.",
+                              "example": "https://www.fidelity.com",
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "rank": {
+                              "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                              "example": 1,
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "countryRank": {
+                              "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                              "example": 1,
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "countryId": {
+                              "description": "The ID of the country where this bank is located.",
+                              "example": "454hfjsjuusbf",
+                              "type": "string"
+                            }
+                          },
+                          "required": ["id", "name", "countryId"]
+                        }
+                      },
+                      "required": ["id", "isPrimary", "createdAt", "updatedAt"],
+                      "description": "The stock model contains identifying information for a stock listing, including its ticker symbol, primary-listing flag, market, and the bank it belongs to."
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "default": "2025-07-11",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["success", "data", "timestamp", "version"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "description": "The error message",
+                      "type": "string"
+                    },
+                    "code": {
+                      "description": "The error code",
+                      "type": "string"
+                    },
+                    "issues": {
+                      "description": "An array of issues that were responsible for the error",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["message"]
+                      }
+                    }
+                  },
+                  "required": ["message", "code"]
+                }
+              }
+            }
+          }
+        },
+        "x-meta": {
+          "isPublic": true,
+          "jsSdk": {
+            "command": "const stock = await client.stocks.get('5bKqNzTx8mLrW3v', { ...params });"
+          }
+        }
+      }
+    },
     "/search": {
       "get": {
         "operationId": "search-get",
-        "description": "Search across banks, countries, and stories. You can specify which entities to search using the include parameter. If no include value is provided, all entities will be searched.",
+        "description": "Search across banks, countries, stories, and stocks. You can specify which entities to search using the include parameter. If no include value is provided, all entities will be searched. Banks are also matched on the ticker symbol of their stock listings, so searching `BAC` returns Bank of America.",
         "tags": ["search"],
         "security": [
           {
@@ -7658,9 +10085,9 @@
             "required": false,
             "schema": {
               "type": "string",
-              "example": "banks,countries,stories"
+              "example": "banks,countries,stories,stocks"
             },
-            "description": "An optional  comma-separated list of fields to include in the response. Possible values: `banks`, `countries`, `stories`"
+            "description": "An optional  comma-separated list of fields to include in the response. Possible values: `banks`, `countries`, `stories`, `stocks`"
           },
           {
             "name": "limit",
@@ -8393,6 +10820,215 @@
                                   }
                                 },
                                 "required": ["id", "name", "code", "emoji"]
+                              },
+                              "stocks": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "The stock's auto-generated unique identifier.",
+                                      "example": "5bKqNzTx8mLrW3v",
+                                      "type": "string"
+                                    },
+                                    "symbol": {
+                                      "description": "The symbol of the stock.",
+                                      "example": "BAC",
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "isPrimary": {
+                                      "description": "Whether the stock is the primary stock of the bank.",
+                                      "example": false,
+                                      "type": "boolean"
+                                    },
+                                    "marketId": {
+                                      "description": "The ID of the market this stock belongs to.",
+                                      "example": "5bKqNzTx8mLrW3v",
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "bankId": {
+                                      "description": "The ID of the bank this stock belongs to.",
+                                      "example": "6jkxE4N8gHXgDPK",
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "createdAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "description": "The date and time the stock was created in Moon Banking.",
+                                      "example": "2024-01-15T10:30:00.000Z"
+                                    },
+                                    "updatedAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "description": "The date and time the stock was last updated in Moon Banking.",
+                                      "example": "2024-01-15T10:30:00.000Z"
+                                    },
+                                    "market": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "description": "The stock exchange's auto-generated unique identifier.",
+                                          "example": "5bKqNzTx8mLrW3v",
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "description": "The name of the stock exchange.",
+                                          "example": "New York Stock Exchange",
+                                          "type": "string"
+                                        },
+                                        "code": {
+                                          "description": "The code of the stock exchange.",
+                                          "example": "NYSE",
+                                          "type": "string"
+                                        },
+                                        "tvCode": {
+                                          "description": "The TradingView code of the stock exchange. The value is null if the market is not supported by TradingView embeddable widgets.",
+                                          "example": "NYSE",
+                                          "anyOf": [
+                                            {
+                                              "type": "string"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "isTvEmbeddable": {
+                                          "description": "Whether the market is supported by TradingView embeddable widgets.",
+                                          "example": true,
+                                          "type": "boolean"
+                                        },
+                                        "type": {
+                                          "description": "The type of market.",
+                                          "example": "stock",
+                                          "type": "string",
+                                          "enum": ["STOCK"]
+                                        },
+                                        "countryId": {
+                                          "description": "The ID of the country this stock exchange belongs to.",
+                                          "example": "5bKqNzTx8mLrW3v",
+                                          "type": "string"
+                                        },
+                                        "createdAt": {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "description": "The date and time the stock exchange was created in Moon Banking.",
+                                          "example": "2024-01-15T10:30:00.000Z"
+                                        },
+                                        "updatedAt": {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "description": "The date and time the stock exchange was last updated in Moon Banking.",
+                                          "example": "2024-01-15T10:30:00.000Z"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name",
+                                        "code",
+                                        "isTvEmbeddable",
+                                        "type",
+                                        "countryId",
+                                        "createdAt",
+                                        "updatedAt"
+                                      ],
+                                      "description": "The market model contains identifying information for a market, including its name, code, type, and the country it belongs to."
+                                    },
+                                    "bank": {
+                                      "description": "The bank this stock listing belongs to.",
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "description": "The bank's auto-generated unique identifier.",
+                                          "example": "6jkxE4N8gHXgDPK",
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "description": "The bank's official name or display name.",
+                                          "example": "Fidelity",
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 256
+                                        },
+                                        "url": {
+                                          "description": "The bank's official website URL.",
+                                          "example": "https://www.fidelity.com",
+                                          "anyOf": [
+                                            {
+                                              "type": "string",
+                                              "format": "uri"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "rank": {
+                                          "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                          "example": 1,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "countryRank": {
+                                          "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                          "example": 1,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "countryId": {
+                                          "description": "The ID of the country where this bank is located.",
+                                          "example": "454hfjsjuusbf",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": ["id", "name", "countryId"]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "isPrimary",
+                                    "createdAt",
+                                    "updatedAt"
+                                  ],
+                                  "description": "The stock model contains identifying information for a stock listing, including its ticker symbol, primary-listing flag, market, and the bank it belongs to."
+                                }
                               }
                             },
                             "required": [
@@ -8405,7 +11041,7 @@
                             ],
                             "description": "The bank model contains information about financial institutions."
                           },
-                          "description": "Array of search results for banks."
+                          "description": "Array of search results for banks. Each bank embeds its `stocks`, which is empty for a bank with no public listing."
                         },
                         "countries": {
                           "type": "array",
@@ -9199,10 +11835,220 @@
                             "description": "The story model contains user-generated content about banks, as well as information about the bank and country in which the bank is located."
                           },
                           "description": "Array of search results for stories."
+                        },
+                        "stocks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "description": "The stock's auto-generated unique identifier.",
+                                "example": "5bKqNzTx8mLrW3v",
+                                "type": "string"
+                              },
+                              "symbol": {
+                                "description": "The symbol of the stock.",
+                                "example": "BAC",
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "isPrimary": {
+                                "description": "Whether the stock is the primary stock of the bank.",
+                                "example": false,
+                                "type": "boolean"
+                              },
+                              "marketId": {
+                                "description": "The ID of the market this stock belongs to.",
+                                "example": "5bKqNzTx8mLrW3v",
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "bankId": {
+                                "description": "The ID of the bank this stock belongs to.",
+                                "example": "6jkxE4N8gHXgDPK",
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "The date and time the stock was created in Moon Banking.",
+                                "example": "2024-01-15T10:30:00.000Z"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "The date and time the stock was last updated in Moon Banking.",
+                                "example": "2024-01-15T10:30:00.000Z"
+                              },
+                              "market": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "description": "The stock exchange's auto-generated unique identifier.",
+                                    "example": "5bKqNzTx8mLrW3v",
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "description": "The name of the stock exchange.",
+                                    "example": "New York Stock Exchange",
+                                    "type": "string"
+                                  },
+                                  "code": {
+                                    "description": "The code of the stock exchange.",
+                                    "example": "NYSE",
+                                    "type": "string"
+                                  },
+                                  "tvCode": {
+                                    "description": "The TradingView code of the stock exchange. The value is null if the market is not supported by TradingView embeddable widgets.",
+                                    "example": "NYSE",
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "isTvEmbeddable": {
+                                    "description": "Whether the market is supported by TradingView embeddable widgets.",
+                                    "example": true,
+                                    "type": "boolean"
+                                  },
+                                  "type": {
+                                    "description": "The type of market.",
+                                    "example": "stock",
+                                    "type": "string",
+                                    "enum": ["STOCK"]
+                                  },
+                                  "countryId": {
+                                    "description": "The ID of the country this stock exchange belongs to.",
+                                    "example": "5bKqNzTx8mLrW3v",
+                                    "type": "string"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "description": "The date and time the stock exchange was created in Moon Banking.",
+                                    "example": "2024-01-15T10:30:00.000Z"
+                                  },
+                                  "updatedAt": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "description": "The date and time the stock exchange was last updated in Moon Banking.",
+                                    "example": "2024-01-15T10:30:00.000Z"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "code",
+                                  "isTvEmbeddable",
+                                  "type",
+                                  "countryId",
+                                  "createdAt",
+                                  "updatedAt"
+                                ],
+                                "description": "The market model contains identifying information for a market, including its name, code, type, and the country it belongs to."
+                              },
+                              "bank": {
+                                "description": "The bank this stock listing belongs to.",
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "description": "The bank's auto-generated unique identifier.",
+                                    "example": "6jkxE4N8gHXgDPK",
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "description": "The bank's official name or display name.",
+                                    "example": "Fidelity",
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 256
+                                  },
+                                  "url": {
+                                    "description": "The bank's official website URL.",
+                                    "example": "https://www.fidelity.com",
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "format": "uri"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "rank": {
+                                    "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                    "example": 1,
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "countryRank": {
+                                    "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                    "example": 1,
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "countryId": {
+                                    "description": "The ID of the country where this bank is located.",
+                                    "example": "454hfjsjuusbf",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": ["id", "name", "countryId"]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "isPrimary",
+                              "createdAt",
+                              "updatedAt"
+                            ],
+                            "description": "The stock model contains identifying information for a stock listing, including its ticker symbol, primary-listing flag, market, and the bank it belongs to."
+                          },
+                          "description": "Array of search results for stocks. Each stock embeds its associated `market` and `bank`."
                         }
                       },
-                      "required": ["banks", "countries", "stories"],
-                      "description": "The results of a search across banks, countries, and stories."
+                      "required": ["banks", "countries", "stories", "stocks"],
+                      "description": "The results of a search across banks, countries, stories, and stocks."
                     },
                     "message": {
                       "type": "string"
