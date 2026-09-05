@@ -6890,6 +6890,7 @@
         },
         "x-meta": {
           "isPublic": true,
+          "isFree": true,
           "jsSdk": {
             "command": "const product = await client.bankProducts.create('5bKqNzTx8mLrW3v', { category: 'DEPOSIT', type: 'SAVINGS', name: 'High-Yield Savings', ratePercent: 4.25 });"
           }
@@ -7502,6 +7503,7 @@
         },
         "x-meta": {
           "isPublic": true,
+          "isFree": true,
           "jsSdk": {
             "command": "const products = await client.bankProducts.listManaged('5bKqNzTx8mLrW3v');"
           }
@@ -8443,6 +8445,7 @@
         },
         "x-meta": {
           "isPublic": true,
+          "isFree": true,
           "jsSdk": {
             "command": "const product = await client.bankProducts.update('5bKqNzTx8mLrW3v', 'nT8xLmP9wHzQVr4', { category: 'DEPOSIT', type: 'SAVINGS', name: 'High-Yield Savings', ratePercent: 4.5 });"
           }
@@ -8693,6 +8696,7 @@
         },
         "x-meta": {
           "isPublic": true,
+          "isFree": true,
           "jsSdk": {
             "command": "const result = await client.bankProducts.delete('5bKqNzTx8mLrW3v', 'nT8xLmP9wHzQVr4');"
           }
@@ -9332,6 +9336,7 @@
         },
         "x-meta": {
           "isPublic": true,
+          "isFree": true,
           "jsSdk": {
             "command": "const product = await client.bankProducts.setStatus('5bKqNzTx8mLrW3v', 'nT8xLmP9wHzQVr4', { status: 'ARCHIVED' });"
           }
