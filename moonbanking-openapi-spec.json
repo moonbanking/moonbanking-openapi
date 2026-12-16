@@ -103,7 +103,7 @@
                             "maxLength": 256
                           },
                           "rank": {
-                            "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                            "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                             "example": 1,
                             "anyOf": [
                               {
@@ -117,7 +117,7 @@
                             ]
                           },
                           "countryRank": {
-                            "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                            "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                             "example": 1,
                             "anyOf": [
                               {
@@ -168,6 +168,49 @@
                                 "type": "string",
                                 "format": "date-time",
                                 "description": "ISO 8601 date-time string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "closedAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "ISO 8601 date-time string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "closureReason": {
+                            "description": "Why the bank closed. MERGED: it became part of another bank. FAILED: it became insolvent or a regulator closed it down. LICENSE_REVOKED: it lost its banking license. SHUT_DOWN: its owner chose to close it. LEFT_COUNTRY: the bank still exists elsewhere but left this country.",
+                            "example": "MERGED",
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "MERGED",
+                                  "FAILED",
+                                  "LICENSE_REVOKED",
+                                  "SHUT_DOWN",
+                                  "LEFT_COUNTRY"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "successorBankId": {
+                            "description": "The ID of the bank that took over this bank or its customers, if there is one. That bank may have closed since, in which case it can have a successor of its own.",
+                            "example": "6jkxE4N8gHXgDPK",
+                            "anyOf": [
+                              {
+                                "type": "string"
                               },
                               {
                                 "type": "null"
@@ -964,7 +1007,7 @@
                                       ]
                                     },
                                     "rank": {
-                                      "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                      "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                       "example": 1,
                                       "anyOf": [
                                         {
@@ -978,7 +1021,7 @@
                                       ]
                                     },
                                     "countryRank": {
-                                      "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                      "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                       "example": 1,
                                       "anyOf": [
                                         {
@@ -1421,7 +1464,7 @@
                             "maxLength": 256
                           },
                           "rank": {
-                            "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                            "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                             "example": 1,
                             "anyOf": [
                               {
@@ -1435,7 +1478,7 @@
                             ]
                           },
                           "countryRank": {
-                            "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                            "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                             "example": 1,
                             "anyOf": [
                               {
@@ -1486,6 +1529,49 @@
                                 "type": "string",
                                 "format": "date-time",
                                 "description": "ISO 8601 date-time string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "closedAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "ISO 8601 date-time string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "closureReason": {
+                            "description": "Why the bank closed. MERGED: it became part of another bank. FAILED: it became insolvent or a regulator closed it down. LICENSE_REVOKED: it lost its banking license. SHUT_DOWN: its owner chose to close it. LEFT_COUNTRY: the bank still exists elsewhere but left this country.",
+                            "example": "MERGED",
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "MERGED",
+                                  "FAILED",
+                                  "LICENSE_REVOKED",
+                                  "SHUT_DOWN",
+                                  "LEFT_COUNTRY"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "successorBankId": {
+                            "description": "The ID of the bank that took over this bank or its customers, if there is one. That bank may have closed since, in which case it can have a successor of its own.",
+                            "example": "6jkxE4N8gHXgDPK",
+                            "anyOf": [
+                              {
+                                "type": "string"
                               },
                               {
                                 "type": "null"
@@ -2282,7 +2368,7 @@
                                       ]
                                     },
                                     "rank": {
-                                      "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                      "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                       "example": 1,
                                       "anyOf": [
                                         {
@@ -2296,7 +2382,7 @@
                                       ]
                                     },
                                     "countryRank": {
-                                      "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                      "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                       "example": 1,
                                       "anyOf": [
                                         {
@@ -2656,7 +2742,7 @@
                           "maxLength": 256
                         },
                         "rank": {
-                          "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                          "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                           "example": 1,
                           "anyOf": [
                             {
@@ -2670,7 +2756,7 @@
                           ]
                         },
                         "countryRank": {
-                          "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                          "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                           "example": 1,
                           "anyOf": [
                             {
@@ -2721,6 +2807,49 @@
                               "type": "string",
                               "format": "date-time",
                               "description": "ISO 8601 date-time string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "closedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "description": "ISO 8601 date-time string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "closureReason": {
+                          "description": "Why the bank closed. MERGED: it became part of another bank. FAILED: it became insolvent or a regulator closed it down. LICENSE_REVOKED: it lost its banking license. SHUT_DOWN: its owner chose to close it. LEFT_COUNTRY: the bank still exists elsewhere but left this country.",
+                          "example": "MERGED",
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "MERGED",
+                                "FAILED",
+                                "LICENSE_REVOKED",
+                                "SHUT_DOWN",
+                                "LEFT_COUNTRY"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "successorBankId": {
+                          "description": "The ID of the bank that took over this bank or its customers, if there is one. That bank may have closed since, in which case it can have a successor of its own.",
+                          "example": "6jkxE4N8gHXgDPK",
+                          "anyOf": [
+                            {
+                              "type": "string"
                             },
                             {
                               "type": "null"
@@ -3517,7 +3646,7 @@
                                     ]
                                   },
                                   "rank": {
-                                    "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                    "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                     "example": 1,
                                     "anyOf": [
                                       {
@@ -3531,7 +3660,7 @@
                                     ]
                                   },
                                   "countryRank": {
-                                    "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                    "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                     "example": 1,
                                     "anyOf": [
                                       {
@@ -14119,7 +14248,7 @@
                                 ]
                               },
                               "rank": {
-                                "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                 "example": 1,
                                 "anyOf": [
                                   {
@@ -14133,7 +14262,7 @@
                                 ]
                               },
                               "countryRank": {
-                                "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                 "example": 1,
                                 "anyOf": [
                                   {
@@ -14627,7 +14756,7 @@
                               ]
                             },
                             "rank": {
-                              "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                              "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                               "example": 1,
                               "anyOf": [
                                 {
@@ -14641,7 +14770,7 @@
                               ]
                             },
                             "countryRank": {
-                              "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                              "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                               "example": 1,
                               "anyOf": [
                                 {
@@ -14940,7 +15069,7 @@
                                 "maxLength": 256
                               },
                               "rank": {
-                                "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                 "example": 1,
                                 "anyOf": [
                                   {
@@ -14954,7 +15083,7 @@
                                 ]
                               },
                               "countryRank": {
-                                "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                 "example": 1,
                                 "anyOf": [
                                   {
@@ -15005,6 +15134,49 @@
                                     "type": "string",
                                     "format": "date-time",
                                     "description": "ISO 8601 date-time string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "closedAt": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "description": "ISO 8601 date-time string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "closureReason": {
+                                "description": "Why the bank closed. MERGED: it became part of another bank. FAILED: it became insolvent or a regulator closed it down. LICENSE_REVOKED: it lost its banking license. SHUT_DOWN: its owner chose to close it. LEFT_COUNTRY: the bank still exists elsewhere but left this country.",
+                                "example": "MERGED",
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "enum": [
+                                      "MERGED",
+                                      "FAILED",
+                                      "LICENSE_REVOKED",
+                                      "SHUT_DOWN",
+                                      "LEFT_COUNTRY"
+                                    ]
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "successorBankId": {
+                                "description": "The ID of the bank that took over this bank or its customers, if there is one. That bank may have closed since, in which case it can have a successor of its own.",
+                                "example": "6jkxE4N8gHXgDPK",
+                                "anyOf": [
+                                  {
+                                    "type": "string"
                                   },
                                   {
                                     "type": "null"
@@ -15801,7 +15973,7 @@
                                           ]
                                         },
                                         "rank": {
-                                          "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                          "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                           "example": 1,
                                           "anyOf": [
                                             {
@@ -15815,7 +15987,7 @@
                                           ]
                                         },
                                         "countryRank": {
-                                          "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                          "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                           "example": 1,
                                           "anyOf": [
                                             {
@@ -16816,7 +16988,7 @@
                                     ]
                                   },
                                   "rank": {
-                                    "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                    "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                     "example": 1,
                                     "anyOf": [
                                       {
@@ -16830,7 +17002,7 @@
                                     ]
                                   },
                                   "countryRank": {
-                                    "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
+                                    "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked. Closed banks are not ranked.",
                                     "example": 1,
                                     "anyOf": [
                                       {
