@@ -103,7 +103,7 @@
                             "maxLength": 256
                           },
                           "rank": {
-                            "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                            "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                             "example": 1,
                             "anyOf": [
                               {
@@ -117,7 +117,7 @@
                             ]
                           },
                           "countryRank": {
-                            "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                            "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                             "example": 1,
                             "anyOf": [
                               {
@@ -964,7 +964,7 @@
                                       ]
                                     },
                                     "rank": {
-                                      "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                      "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                       "example": 1,
                                       "anyOf": [
                                         {
@@ -978,7 +978,7 @@
                                       ]
                                     },
                                     "countryRank": {
-                                      "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                      "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                       "example": 1,
                                       "anyOf": [
                                         {
@@ -1421,7 +1421,7 @@
                             "maxLength": 256
                           },
                           "rank": {
-                            "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                            "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                             "example": 1,
                             "anyOf": [
                               {
@@ -1435,7 +1435,7 @@
                             ]
                           },
                           "countryRank": {
-                            "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                            "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                             "example": 1,
                             "anyOf": [
                               {
@@ -2282,7 +2282,7 @@
                                       ]
                                     },
                                     "rank": {
-                                      "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                      "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                       "example": 1,
                                       "anyOf": [
                                         {
@@ -2296,7 +2296,7 @@
                                       ]
                                     },
                                     "countryRank": {
-                                      "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                      "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                       "example": 1,
                                       "anyOf": [
                                         {
@@ -2656,7 +2656,7 @@
                           "maxLength": 256
                         },
                         "rank": {
-                          "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                          "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                           "example": 1,
                           "anyOf": [
                             {
@@ -2670,7 +2670,7 @@
                           ]
                         },
                         "countryRank": {
-                          "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                          "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                           "example": 1,
                           "anyOf": [
                             {
@@ -3517,7 +3517,7 @@
                                     ]
                                   },
                                   "rank": {
-                                    "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                    "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                     "example": 1,
                                     "anyOf": [
                                       {
@@ -3531,7 +3531,7 @@
                                     ]
                                   },
                                   "countryRank": {
-                                    "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                    "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                     "example": 1,
                                     "anyOf": [
                                       {
@@ -9535,7 +9535,7 @@
                             "maxLength": 2
                           },
                           "rank": {
-                            "description": "The country's worldwide rank. Based on the country's overall score, which is determined by user votes across all categories for all banks in the country. Only countries with at least 25 votes are ranked.",
+                            "description": "The country's worldwide rank. Based on the country's overall score, which is determined by user votes across all categories for all banks in the country. Only countries with at least 100 votes are ranked.",
                             "example": 1,
                             "anyOf": [
                               {
@@ -10497,7 +10497,7 @@
                           "maxLength": 2
                         },
                         "rank": {
-                          "description": "The country's worldwide rank. Based on the country's overall score, which is determined by user votes across all categories for all banks in the country. Only countries with at least 25 votes are ranked.",
+                          "description": "The country's worldwide rank. Based on the country's overall score, which is determined by user votes across all categories for all banks in the country. Only countries with at least 100 votes are ranked.",
                           "example": 1,
                           "anyOf": [
                             {
@@ -14119,7 +14119,7 @@
                                 ]
                               },
                               "rank": {
-                                "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                 "example": 1,
                                 "anyOf": [
                                   {
@@ -14133,7 +14133,7 @@
                                 ]
                               },
                               "countryRank": {
-                                "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                 "example": 1,
                                 "anyOf": [
                                   {
@@ -14627,7 +14627,7 @@
                               ]
                             },
                             "rank": {
-                              "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                              "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                               "example": 1,
                               "anyOf": [
                                 {
@@ -14641,7 +14641,7 @@
                               ]
                             },
                             "countryRank": {
-                              "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                              "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                               "example": 1,
                               "anyOf": [
                                 {
@@ -14940,7 +14940,7 @@
                                 "maxLength": 256
                               },
                               "rank": {
-                                "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                 "example": 1,
                                 "anyOf": [
                                   {
@@ -14954,7 +14954,7 @@
                                 ]
                               },
                               "countryRank": {
-                                "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                 "example": 1,
                                 "anyOf": [
                                   {
@@ -15801,7 +15801,7 @@
                                           ]
                                         },
                                         "rank": {
-                                          "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                          "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                           "example": 1,
                                           "anyOf": [
                                             {
@@ -15815,7 +15815,7 @@
                                           ]
                                         },
                                         "countryRank": {
-                                          "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                          "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                           "example": 1,
                                           "anyOf": [
                                             {
@@ -15884,7 +15884,7 @@
                                 "maxLength": 2
                               },
                               "rank": {
-                                "description": "The country's worldwide rank. Based on the country's overall score, which is determined by user votes across all categories for all banks in the country. Only countries with at least 25 votes are ranked.",
+                                "description": "The country's worldwide rank. Based on the country's overall score, which is determined by user votes across all categories for all banks in the country. Only countries with at least 100 votes are ranked.",
                                 "example": 1,
                                 "anyOf": [
                                   {
@@ -16816,7 +16816,7 @@
                                     ]
                                   },
                                   "rank": {
-                                    "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                    "description": "The bank's worldwide rank. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                     "example": 1,
                                     "anyOf": [
                                       {
@@ -16830,7 +16830,7 @@
                                     ]
                                   },
                                   "countryRank": {
-                                    "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 10 votes are ranked.",
+                                    "description": "The bank's rank within the country. Based on the bank's overall score, which is determined by user votes across all categories. Only banks with at least 50 votes are ranked.",
                                     "example": 1,
                                     "anyOf": [
                                       {
